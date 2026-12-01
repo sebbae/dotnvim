@@ -6,31 +6,7 @@ return {{
   config = true,
   opts = {
     terminal = {
-      ---@module "snacks"
-      ---@type snacks.win.Config|{}
-      snacks_win_opts = {
-        position = "float",
-        width = 0.9,
-        height = 0.9,
-        wo = {
-          -- Prevent global listchars (trail:~) from leaking in and causing
-          -- dashed underlines on trailing spaces + off-by-one cursor rendering.
-          listchars = "extends:…,tab:  ",
-          list = false,
-          spell = false,
-          cursorline = false,
-        },
-        keys = {
-          claude_hide = {
-            "<leader>ac",
-            function(self)
-              self:hide()
-            end,
-            mode = "t",
-            desc = "Hide",
-          },
-        },
-      },
+      provider = "none",
     },
   },
   keys = {
