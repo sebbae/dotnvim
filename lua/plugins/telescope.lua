@@ -18,9 +18,7 @@ return {{
         end },
         { '<leader>s', function()
             require('telescope.builtin').live_grep({
-            additional_args = function(args)
-              return vim.list_extend(args, { "--hidden", "-g", "!.git" })
-            end})
+            additional_args = { "--hidden", "-g", "!.git" }})
         end },
         { '<leader>p', function() require('telescope.builtin').buffers() end },
         { '<leader>m', function() require('telescope.builtin').lsp_document_symbols() end },
