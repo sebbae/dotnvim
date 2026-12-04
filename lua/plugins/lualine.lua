@@ -19,7 +19,19 @@ return {{
                 lualine_a = {'mode'},
                 lualine_b = {'branch', 'diff', {'diagnostics', symbols = {error = 'E', warn = 'W', info = 'I', hint = 'H'}}},
                 lualine_c = {{'filename', file_status = true, path = 1}},
-                lualine_x = {'encoding', 'fileformat', 'filetype'},
+                lualine_x = {
+                    {
+                        function()
+                            local ok, cc = pcall(require, 'claudecode')
+                            if ok and cc.is_claude_connected and cc.is_claude_connected() then
+                                return '󰊻'
+                            end
+                            return ''
+                        end,
+                        color = { fg = '#d4a017' },
+                    },
+                    'encoding', 'fileformat', 'filetype'
+                },
                 lualine_y = {'progress'},
                 lualine_z = {'location'}
             },
