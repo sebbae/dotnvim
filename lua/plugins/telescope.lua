@@ -12,16 +12,16 @@ return {{
     keys = {
         { '<C-p>', function()
             require('telescope.builtin').find_files({ find_command = {'rg', '--files', '--hidden', '-g', '!.git'} })
-        end },
+        end, desc = 'Find files' },
         { '<M-p>', function()
             require('telescope.builtin').find_files({ no_ignore = true })
-        end },
+        end, desc = 'Find files (no ignore)' },
         { '<leader>s', function()
             require('telescope.builtin').live_grep({
             additional_args = { "--hidden", "-g", "!.git" }})
-        end },
-        { '<leader>p', function() require('telescope.builtin').buffers() end },
-        { '<leader>m', function() require('telescope.builtin').lsp_document_symbols() end },
+        end, desc = 'Live grep' },
+        { '<leader>p', function() require('telescope.builtin').buffers() end, desc = 'Buffers' },
+        { '<leader>m', function() require('telescope.builtin').lsp_document_symbols() end, desc = 'LSP document symbols' },
     },
     config = function()
         local actions = require("telescope.actions")
